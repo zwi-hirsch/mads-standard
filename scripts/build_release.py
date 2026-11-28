@@ -119,6 +119,8 @@ REQUIRED = [
     "templates/mads/v2/RESEARCH-RECORD.example.md",
     "scripts/mads_research_gate.py",
     "scripts/test_mads_research_gate.py",
+    "scripts/mads_research_admission.py",
+    "scripts/test_mads_research_admission.py",
     "planning/research/MADS-35.md",
 ]
 FORBIDDEN = [
