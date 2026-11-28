@@ -96,3 +96,8 @@ Projection schema mads.release-projection.v1 has release_source_commit and paths
 ## v2.0.8 candidate — mandatory result intake
 
 §34 adds immutable historical inventory, four product progression states, intake-first restart and exit gates. See `scripts/intake_history.py`, `scripts/intake_gate.py` and `templates/mads/v2/INTAKE-LEDGER.example.md`. This stacked draft is separate from v2.0.7 review; no release or automatic project upgrade is implied.
+
+
+## v2.0.9 candidate — Research First §35
+
+Mandatory research before feature coding, an immutable Git-bound record and decision, and a protected independently derived task anchor. See [Research Record and CLI contract](templates/mads/v2/RESEARCH-RECORD.example.md), [reference gate](scripts/mads_research_gate.py), [tests](scripts/test_mads_research_gate.py) and [design research](planning/research/MADS-35.md). Run `python3 -m unittest discover -s scripts -p 'test_*.py' -v`. The module has no third-party Python dependencies; it requires Git and a trusted isolated verifier. The actual scheduler/admission adapter, independent review, protected anchor acquisition, release packaging and project pilot are distinct gates. The version is staged, not published.
