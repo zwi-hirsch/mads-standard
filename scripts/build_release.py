@@ -116,6 +116,10 @@ REQUIRED = [
     "scripts/intake_gate.py",
     "scripts/test_intake_gate.py",
     "templates/mads/v2/INTAKE-LEDGER.example.md",
+    "templates/mads/v2/RESEARCH-RECORD.example.md",
+    "scripts/mads_research_gate.py",
+    "scripts/test_mads_research_gate.py",
+    "planning/research/MADS-35.md",
 ]
 FORBIDDEN = [
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
