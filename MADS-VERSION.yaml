@@ -20,6 +20,8 @@ artifacts:
   - scripts/test_intake_gate.py
   - scripts/mads_research_gate.py
   - scripts/test_mads_research_gate.py
+  - scripts/mads_research_admission.py
+  - scripts/test_mads_research_admission.py
   - planning/research/MADS-35.md
 integrity:
   release_trust_manifest: OWNER_APPROVED_OUT_OF_BAND_SHA256_REQUIRED
