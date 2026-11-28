@@ -20,3 +20,22 @@ Owner or delegated review identity / decision commit / independent high-risk rev
 Applicable source pin / revalidation trigger:
 ORDER / queue / PR / REPORT references:
 No research record alone grants source, host, installation or production authority. No fabricated evidence. Respect intake-only freeze.
+
+
+## Executable reference contract (JSON, UTF-8)
+
+The Markdown is for humans. Keep the corresponding machine record and decision in separate immutable Git objects; record pin is {"commit":"<40-hex>","path":"planning/research/F1.json","blob":"<40-hex>"}. Every path is a canonical relative regular 100644 Git blob. The reference v1 supports SHA-1 Git repositories only; other object formats must fail closed until supported. No mutable worktree reads are used for those records.
+
+Record schema mads.research.record.v1: task, head, tree, author, risk (NORMAL/HIGH), locks (path -> Git blob map), date (ISO calendar date), requirements, acceptance, constraints, reuse, rationale, dependency_plan, validation (nonempty text), sources (at least two distinct HTTPS URLs, each with date, revision, finding), alternatives (list of unique id and assessment), selected (one id), single_reason if just one feasible approach. Document versions, provenance, licensing, advisories, constraints and test evidence within assessments and dependency_plan; no machine claim that narrative is true.
+
+Review schema mads.research.review.v1: task, head, tree, kind, risk, author, reviewer, reason, date, verdict, record (exact pin or null for approved narrow fix/recovery). HIGH additionally requires a distinct authorized independent_reviewer and validation_verdict PASS. Both real decisions/evidence must be independently authenticated before the protected anchor is made; the names alone are not proof.
+
+Protected anchor schema mads.research.anchor.v1: task, head, tree, author, risk, kind (FEATURE, APPROVED_IMPLEMENTATION, NARROW_FIX, RECOVERY), stop (boolean), mode (NORMAL or INTAKE_ONLY), exception_task (null or exact human-approved task ID), max_age_days (1..365), reviewers (authorized identities for this task), locks (actual Git blob map, empty only when independently confirmed no relevant lock), record (pin/null), review (pin). Anchor SHA-256 is provided outside evaluated writer control. For approved narrow fixes/recovery, record=null and review verdict NOT_APPLICABLE; HIGH cannot bypass research.
+
+Run from a trusted isolated checkout with a separately pinned verifier:
+
+    python3 scripts/mads_research_gate.py --repo /trusted/project --anchor /protected/F1.json --expected-anchor-sha256 APPROVED_DIGEST --task F1 --head EXACT_HEAD
+
+RC 0 means READY_FOR_IMPLEMENTATION or authorized NOT_APPLICABLE, RC 2 means BLOCKED_RESEARCH. All other nonzero exits, timeout, malformed/absent output or mismatching returned task/head must also block. No scheduler may trust an agent-supplied digest, anchor, reviewer list, task classification, source HEAD, clock or lock map. The project adapter derives them from actual authorized current ORDER, source ref, STOP, lease, owner decisions and independently authenticated review; complete scope/freshness and no competing writer remain separate requirements. Recheck before first source write and on ref/authority/risk/security changes. Prevent replay by independently obtaining current protected policy on each scheduling/admission transaction. NEVER treat this reference as installed enforcement, actor authentication, automatic research, dependency installation or production approval.
+
+For the pilot, create real temporary Git records/review/lock, verify RC 0, then alter each exact pin or protected input and assert denial; separately test direct-write and scheduler bypasses, stop/lease drift and replay against actual project adapters. Review the source and run the independent suite on the final exact candidate; publish raw RC/logs and receipts in the adopting project's permitted private Git channel.
