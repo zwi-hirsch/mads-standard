@@ -30,6 +30,9 @@ artifacts:
   - scripts/parallel_flow.py
   - scripts/test_parallel_flow.py
   - planning/research/MADS-36.md
+  - scripts/integration_train.py
+  - scripts/test_integration_train.py
+  - planning/research/MADS-36-INTEGRATION.md
 integrity:
   release_trust_manifest: OWNER_APPROVED_OUT_OF_BAND_SHA256_REQUIRED
   release_sha256_manifest: VERIFY_RELEASE_ASSET_SHA256_AT_PUBLICATION
