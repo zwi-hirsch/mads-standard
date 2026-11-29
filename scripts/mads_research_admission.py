@@ -35,8 +35,7 @@ def instant(v):
     return t
 
 
-def admit(repo, policy_ref, policy_blob, expected_sha256, task, role, now):
-    started = time.monotonic()
+def prepare_admission(repo, policy_ref, policy_blob, expected_sha256, task, role, now):
     need(not any(k.startswith('GIT_') for k in os.environ), 'UNTRUSTED_GIT_ENV')
     need(git(repo, 'rev-parse', '--is-bare-repository').strip() == b'true', 'BARE_REQUIRED')
     need(now.tzinfo is not None, 'CLOCK')
@@ -70,6 +69,13 @@ def admit(repo, policy_ref, policy_blob, expected_sha256, task, role, now):
     need(status in ('READY_FOR_IMPLEMENTATION', 'NOT_APPLICABLE'), 'GATE_DENIED')
     identity = json.dumps([p['project'], p['order'], task, role, p['epoch'], p['head']], separators=(',', ':')).encode()
     receipt = PREFIX + hashlib.sha256(identity).hexdigest()
+    return p, row, guards, tip, receipt, status
+
+
+def admit(repo, policy_ref, policy_blob, expected_sha256, task, role, now):
+    started = time.monotonic()
+    p, _, guards, tip, receipt, status = prepare_admission(repo, policy_ref, policy_blob, expected_sha256, task, role, now)
+    expires = instant(p['expires_at'])
     # CAS verifies all current refs in the same Git transaction as the unique receipt.
     # Canonical writer must prohibit symbolic refs, receipt deletion and raw bypass.
     commands = ['start'] + [f'verify {ref} {old}' for ref, old in sorted(guards.items())] + [f'create {receipt} {tip}', 'prepare', 'commit', '']
