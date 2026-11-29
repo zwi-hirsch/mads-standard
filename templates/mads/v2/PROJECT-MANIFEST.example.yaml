@@ -50,6 +50,7 @@ watchdog:
   owner_chat_watch_max: 1
   observed_real_scan: false
 scheduler:
+  ready_low_watermark: 5 # replenishment target, not work cap
   primary_tasks_per_queue: 5
   reserve_tasks_per_queue: 7
   source_ready_evaluator_tested: false
