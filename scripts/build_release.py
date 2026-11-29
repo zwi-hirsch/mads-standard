@@ -129,6 +129,9 @@ REQUIRED = [
     "scripts/parallel_flow.py",
     "scripts/test_parallel_flow.py",
     "planning/research/MADS-36.md",
+    "scripts/integration_train.py",
+    "scripts/test_integration_train.py",
+    "planning/research/MADS-36-INTEGRATION.md",
 ]
 FORBIDDEN = [
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
