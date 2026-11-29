@@ -34,6 +34,8 @@ artifacts:
   - scripts/test_integration_train.py
   - scripts/integration_stage.py
   - scripts/test_integration_stage.py
+  - scripts/integration_launcher.py
+  - scripts/test_integration_launcher.py
   - planning/research/MADS-36-INTEGRATION.md
 integrity:
   release_trust_manifest: OWNER_APPROVED_OUT_OF_BAND_SHA256_REQUIRED
