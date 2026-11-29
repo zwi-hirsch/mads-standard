@@ -24,6 +24,8 @@ artifacts:
   - scripts/test_mads_research_admission.py
   - scripts/mads_research_writer.py
   - scripts/test_mads_research_writer.py
+  - scripts/mads_research_boundary.py
+  - scripts/test_mads_research_boundary.py
   - planning/research/MADS-35.md
 integrity:
   release_trust_manifest: OWNER_APPROVED_OUT_OF_BAND_SHA256_REQUIRED
