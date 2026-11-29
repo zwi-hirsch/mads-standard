@@ -1,7 +1,7 @@
 schema: mads.release.v1
 name: MULTI-AGENT DEVELOPMENT SYSTEM
-version: "2.0.9"
-normative_sections: 35
+version: "2.0.10"
+normative_sections: 36
 publication_status: STAGED_NOT_PUBLISHED
 source_of_truth_after_release: mads-standard
 canonical_branch: main
@@ -27,11 +27,14 @@ artifacts:
   - scripts/mads_research_boundary.py
   - scripts/test_mads_research_boundary.py
   - planning/research/MADS-35.md
+  - scripts/parallel_flow.py
+  - scripts/test_parallel_flow.py
+  - planning/research/MADS-36.md
 integrity:
   release_trust_manifest: OWNER_APPROVED_OUT_OF_BAND_SHA256_REQUIRED
   release_sha256_manifest: VERIFY_RELEASE_ASSET_SHA256_AT_PUBLICATION
   git_commit_sha: RESOLVE_FROM_IMMUTABLE_RELEASE_TAG
-  release_tag: v2.0.9
+  release_tag: v2.0.10
   release_url: null # set only after immutable release is published
   zip_sha256: VERIFY_RELEASE_ASSET_SHA256_AT_PUBLICATION
 adoption:
