@@ -121,6 +121,8 @@ REQUIRED = [
     "scripts/test_mads_research_gate.py",
     "scripts/mads_research_admission.py",
     "scripts/test_mads_research_admission.py",
+    "scripts/mads_research_writer.py",
+    "scripts/test_mads_research_writer.py",
     "planning/research/MADS-35.md",
 ]
 FORBIDDEN = [
