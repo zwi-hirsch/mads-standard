@@ -123,6 +123,8 @@ REQUIRED = [
     "scripts/test_mads_research_admission.py",
     "scripts/mads_research_writer.py",
     "scripts/test_mads_research_writer.py",
+    "scripts/mads_research_boundary.py",
+    "scripts/test_mads_research_boundary.py",
     "planning/research/MADS-35.md",
 ]
 FORBIDDEN = [
