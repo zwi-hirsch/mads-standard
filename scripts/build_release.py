@@ -126,6 +126,9 @@ REQUIRED = [
     "scripts/mads_research_boundary.py",
     "scripts/test_mads_research_boundary.py",
     "planning/research/MADS-35.md",
+    "scripts/parallel_flow.py",
+    "scripts/test_parallel_flow.py",
+    "planning/research/MADS-36.md",
 ]
 FORBIDDEN = [
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
