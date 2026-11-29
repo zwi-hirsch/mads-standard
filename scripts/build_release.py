@@ -131,6 +131,8 @@ REQUIRED = [
     "planning/research/MADS-36.md",
     "scripts/integration_train.py",
     "scripts/test_integration_train.py",
+    "scripts/integration_stage.py",
+    "scripts/test_integration_stage.py",
     "planning/research/MADS-36-INTEGRATION.md",
 ]
 FORBIDDEN = [
