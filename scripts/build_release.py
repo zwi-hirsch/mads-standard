@@ -133,6 +133,9 @@ REQUIRED = [
     "scripts/test_integration_train.py",
     "scripts/integration_stage.py",
     "scripts/test_integration_stage.py",
+    "scripts/integration_launcher.py",
+    "scripts/test_integration_launcher.py",
+    "templates/mads/v2/AUTHORIZATION-LEDGER.example.yaml",
     "planning/research/MADS-36-INTEGRATION.md",
 ]
 FORBIDDEN = [
