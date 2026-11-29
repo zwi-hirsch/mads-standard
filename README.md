@@ -112,3 +112,5 @@ The [isolated receive boundary](scripts/mads_research_boundary.py) and [tests](s
 ### v2.0.10 staged Parallel Flow candidate
 
 Section 36 separates engineering from designated native execution roles, uses one contract-bound work graph and event stream, delegates bounded QA/integration, and preserves small integration trains, final acceptance and existing intake/STOP rules. [Reference planner](scripts/parallel_flow.py), [tests](scripts/test_parallel_flow.py), [design research](planning/research/MADS-36.md). This is a read-only scheduling reference, not deployed concurrent execution or write authority. The previous Research First candidate remains frozen; this stacked candidate is not a published release.
+
+The staged §36.6 [delegated integration reference](scripts/integration_train.py) and [tests](scripts/test_integration_train.py) separate submission from protected acceptance for all engineering work, including architecture and Owner contributions. It assembles immutable candidate trees without ref writes; actual actor authentication, canonical protection and final acceptance remain external. [Research record](planning/research/MADS-36-INTEGRATION.md).
