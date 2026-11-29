@@ -82,3 +82,11 @@ intake:
   new_feature_refill_if_unresolved: false
   restart_reads_global_and_personal_decisions: true
   gate_status: NOT_INSTALLED
+
+ci_execution:
+  authoritative_backend: UNCONFIGURED
+  evidence_channel: null
+  retired_backends: []
+  actual_execution_verified: false
+standing_execution_grants: [] # explicit project-scoped grants only
+# READY low-watermark is a target, not a cap; §34 freeze overrides refill.
