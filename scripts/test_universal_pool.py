@@ -69,6 +69,18 @@ class PoolTests(unittest.TestCase):
         s=self.snapshot(1); s['tasks'][0]['kind']='QA'; s['agents']['0']['independent_review_eligible']=False
         self.assertFalse(plan(s)['suggested'])
 
+    def test_review_rejects_nonboolean_eligibility(self):
+        for value in ('false', 'true', 1, 0, {}, {'verified':False}, None, [], [False]):
+            with self.subTest(value=value):
+                s=self.snapshot(1); s['tasks'][0]['kind']='QA'
+                s['agents']['0']['independent_review_eligible']=value
+                self.assertFalse(plan(s)['suggested'])
+        s=self.snapshot(1); s['tasks'][0]['kind']='QA'
+        del s['agents']['0']['independent_review_eligible']
+        self.assertFalse(plan(s)['suggested'])
+        s['agents']['0']['independent_review_eligible']=True
+        self.assertEqual(plan(s)['suggested'],[{'task':'0','agent_id':'0'}])
+
     def test_scope_conflict(self):
         s=self.snapshot(2); s['tasks'][1]['write']=s['tasks'][0]['write']
         self.assertEqual(len(plan(s)['suggested']),1)
