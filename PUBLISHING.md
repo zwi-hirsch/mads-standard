@@ -48,3 +48,5 @@ The staged §36.6.1 package additionally includes `scripts/integration_stage.py`
 The consolidated candidate includes standing-authority ledger, local intake staging launcher and root-only boundary tests. Prior unpublished candidates are superseded, not retrospectively released. Do not promote until exact consolidated candidate and independent release verification are complete.
 
 The consolidated §36.8 neutral identity amendment adds the universal engineer prompt, reference registry/assignment planner, tests and research record. Re-run exact final candidate verification; earlier review and archive hashes do not transfer automatically.
+
+The consolidated §36.8 neutral identity amendment adds the universal engineer prompt, reference registry/assignment planner, tests and research record. Re-run exact final candidate verification; earlier review and archive hashes do not transfer automatically.
