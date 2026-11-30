@@ -128,7 +128,7 @@ def plan(snapshot):
             need(a['kind'] in ('ENGINEERING','SERVER') and type(a['active']) is bool and type(a['capabilities']) is list, 'AGENT_FIELDS')
             if not a['active'] or aid in busy or aid not in t['eligible_agents'] or not set(t['requires'])<=set(a['capabilities']): continue
             if (t['kind']=='NATIVE') != (a['kind']=='SERVER'): continue
-            if t['kind']=='QA' and (aid in t['contributors'] or not a.get('independent_review_eligible',False)): continue
+            if t['kind']=='QA' and (aid in t['contributors'] or a.get('independent_review_eligible',False) is not True): continue
             candidates.append(aid)
         if not candidates:
             blocked[t['id']]='NO_ELIGIBLE_IDLE_AGENT'
