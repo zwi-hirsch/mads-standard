@@ -37,6 +37,9 @@ artifacts:
   - scripts/integration_launcher.py
   - scripts/test_integration_launcher.py
   - planning/research/MADS-36-INTEGRATION.md
+  - scripts/universal_pool.py
+  - scripts/test_universal_pool.py
+  - planning/research/MADS-36-NEUTRAL-IDENTITY.md
 integrity:
   release_trust_manifest: OWNER_APPROVED_OUT_OF_BAND_SHA256_REQUIRED
   release_sha256_manifest: VERIFY_RELEASE_ASSET_SHA256_AT_PUBLICATION
