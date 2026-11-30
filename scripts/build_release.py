@@ -137,6 +137,10 @@ REQUIRED = [
     "scripts/test_integration_launcher.py",
     "templates/mads/v2/AUTHORIZATION-LEDGER.example.yaml",
     "planning/research/MADS-36-INTEGRATION.md",
+    "scripts/universal_pool.py",
+    "scripts/test_universal_pool.py",
+    "planning/research/MADS-36-NEUTRAL-IDENTITY.md",
+    "templates/mads/v2/UNIVERSAL-ENGINEER-PROMPT.ru.md",
 ]
 FORBIDDEN = [
     re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
