@@ -120,3 +120,7 @@ The [transactional staging adapter](scripts/integration_stage.py) creates a uniq
 ### Consolidated v2.0.10 candidate
 
 One cumulative candidate incorporates §32 successor broker, §33 trusted integrity, §34 historical intake, §35 Research First and §36 parallel/delegated engineering, including the alternate standing-authority proposal. [Local protected staging launcher](scripts/integration_launcher.py) uses Linux SO_PEERCRED and service-owned pins; [root-only tests](scripts/test_integration_launcher.py) exercise real distinct UIDs. It is a local intake-only reference, not a remote Git authority or final merge service. Previous draft versions are not releases. Full exact-head review, independent package verification and deployment-specific fencing remain mandatory.
+
+### Neutral identities and elastic pool (§36.8)
+
+Use one [universal engineer prompt](templates/mads/v2/UNIVERSAL-ENGINEER-PROMPT.ru.md). No fixed specialist roster or manual agent numbering. [Reference registry and dynamic planner](scripts/universal_pool.py), [tests](scripts/test_universal_pool.py), [research](planning/research/MADS-36-NEUTRAL-IDENTITY.md). Automatic ID registration is not authentication or source authority; legacy IDs and reviewer exclusion remain canonical. Protected principal mapping or explicitly cooperative enrollment is project-specific; the reference does not provision remote credentials or run agents.
