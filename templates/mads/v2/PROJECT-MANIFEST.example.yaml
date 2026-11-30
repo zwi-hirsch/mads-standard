@@ -15,11 +15,12 @@ mirrors:
     max_lag_seconds: 900
 owner_role: example-owner-00
 development_policy:
-  features_written_by: owner_and_domain_specialists
-  independent_agent: qa_bugfix_optimization_only
+  features_written_by: owner_and_universal_engineers
+  independent_agent: task_local_author_reviewer_integrator
   source_session_start_required: true
-  code_owners_exclusive_paths: true
+  code_owners_exclusive_paths: false # task-scoped semantic/write exclusion instead
   final_merge_owner_only: true
+# Legacy role records below are migration examples, not a fixed roster.
 roles:
   - role_id: example-ci-01
     profile: source_developer
@@ -50,6 +51,7 @@ watchdog:
   owner_chat_watch_max: 1
   observed_real_scan: false
 scheduler:
+  ready_low_watermark: 5 # replenishment target, not work cap
   primary_tasks_per_queue: 5
   reserve_tasks_per_queue: 7
   source_ready_evaluator_tested: false
@@ -73,3 +75,31 @@ admission:
   independent_qa_tested: false
   recovery_drill_tested: false
   status: BLOCKED_ADMISSION
+
+intake:
+  required_before_first_task: true
+  freeze_completed_at_start: true
+  preserve_historical_ref_inventory: true
+  independent_observed_readback_required: true
+  new_feature_refill_if_unresolved: false
+  restart_reads_global_and_personal_decisions: true
+  gate_status: NOT_INSTALLED
+
+ci_execution:
+  authoritative_backend: UNCONFIGURED
+  evidence_channel: null
+  retired_backends: []
+  actual_execution_verified: false
+standing_execution_grants: [] # explicit project-scoped grants only
+# READY low-watermark is a target, not a cap; §34 freeze overrides refill.
+
+universal_pool:
+  registry_mode: UNCONFIGURED # protected_principal or explicitly authorized cooperative
+  registry_ref: null
+  fixed_worker_count: null
+  agent_id_format: agent-uuidv4
+  task_profile_is_task_attribute: true
+  automatic_enrollment: false # enable by standing project policy, not a template grant
+  legacy_identity_preservation: true
+  independent_principal_fencing: UNVERIFIED
+  single_engineer_prompt: templates/mads/v2/UNIVERSAL-ENGINEER-PROMPT.ru.md

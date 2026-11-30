@@ -1,16 +1,50 @@
 schema: mads.release.v1
 name: MULTI-AGENT DEVELOPMENT SYSTEM
-version: "2.0.6"
+version: "2.0.10"
+normative_sections: 36
 publication_status: RELEASE_READY
 source_of_truth_after_release: mads-standard
 canonical_branch: main
 artifacts:
   - MULTI-AGENT-DEVELOPMENT-SYSTEM.md
   - templates/mads/v2/
+  - scripts/successor_broker.py
+  - scripts/test_successor_broker.py
+  - scripts/mads_verify.py
+  - scripts/test_mads_verify.py
+  - scripts/check_release.py
+  - scripts/build_release.py
+  - scripts/intake_history.py
+  - scripts/test_intake_history.py
+  - scripts/intake_gate.py
+  - scripts/test_intake_gate.py
+  - scripts/mads_research_gate.py
+  - scripts/test_mads_research_gate.py
+  - scripts/mads_research_admission.py
+  - scripts/test_mads_research_admission.py
+  - scripts/mads_research_writer.py
+  - scripts/test_mads_research_writer.py
+  - scripts/mads_research_boundary.py
+  - scripts/test_mads_research_boundary.py
+  - planning/research/MADS-35.md
+  - scripts/parallel_flow.py
+  - scripts/test_parallel_flow.py
+  - planning/research/MADS-36.md
+  - scripts/integration_train.py
+  - scripts/test_integration_train.py
+  - scripts/integration_stage.py
+  - scripts/test_integration_stage.py
+  - scripts/integration_launcher.py
+  - scripts/test_integration_launcher.py
+  - planning/research/MADS-36-INTEGRATION.md
+  - scripts/universal_pool.py
+  - scripts/test_universal_pool.py
+  - planning/research/MADS-36-NEUTRAL-IDENTITY.md
 integrity:
+  release_trust_manifest: OWNER_APPROVED_OUT_OF_BAND_SHA256_REQUIRED
   release_sha256_manifest: VERIFY_RELEASE_ASSET_SHA256_AT_PUBLICATION
   git_commit_sha: RESOLVE_FROM_IMMUTABLE_RELEASE_TAG
-  release_tag: v2.0.6
+  release_tag: v2.0.10
   release_url: null # set only after immutable release is published
   zip_sha256: VERIFY_RELEASE_ASSET_SHA256_AT_PUBLICATION
 adoption:

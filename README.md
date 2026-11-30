@@ -74,3 +74,53 @@ Section 31 requires a resumable Git publication journal, idempotent readback, re
 ### v2.0.6 release-ready source
 
 The consolidated source is approved for packaging. The exact v2.0.6 candidate tree passed the canonical Python draft-export and manifest verification workflow (PR #10, run 45605511376). A separate downloadable [verified draft archive](dist/mads-standard-v2.0.6-draft.zip) and [SHA-256](dist/mads-standard-v2.0.6-draft.zip.sha256) were committed in PR #11 using an alternate ZIP_STORED exporter. Neither candidate artifact is the immutable published release. The final non-draft archive must be built and verified from the release-ready source, with the exact tag and release assets checked independently. Stable published version remains v2.0.2 until that verification succeeds.
+
+## v2.0.7 candidate — automatic manual-session succession
+
+The latest published release observed at candidate preparation is v2.0.6. §32 introduces an Owner-delegated, authenticated, atomic succession broker. The [reference implementation](scripts/successor_broker.py), [tests](scripts/test_successor_broker.py) and [installation template](templates/mads/v2/SUCCESSOR-BROKER.example.md) are source candidates only. No installed service or public v2.0.7 release is implied; manual §29 remains the fallback. Older README release notes are historical.
+
+### v2.0.7 candidate integrity gates
+
+The draft adds §33 and portable JSON/ZIP/source/evidence/scope checks. See scripts/mads_verify.py and scripts/check_release.py. Run the negative suite with python3 -m unittest discover -s scripts -p 'test_*.py' -v. The release trust manifest must be independently approved and its SHA-256 pinned outside the assessed writer's control; a locally generated manifest is not an independent trust root. No candidate ZIP or reference broker enables operational authority.
+
+Reference CLI (the checker executable and anchor SHA-256 must be selected by the trusted Owner, not by the evaluated agent):
+
+- Full release ZIP: python3 scripts/mads_verify.py archive --anchor release.trust.json --anchor-sha256 APPROVED_SHA256 --archive release.zip
+- Full source: python3 scripts/mads_verify.py source --anchor release.trust.json --anchor-sha256 APPROVED_SHA256 --root verified-source
+- Project copy: python3 scripts/mads_verify.py projection --anchor release.trust.json --anchor-sha256 APPROVED_SHA256 --projection projection.json --projection-sha256 APPROVED_PROJECTION_SHA256 --root project
+- Evidence: python3 scripts/mads_verify.py evidence --anchor expected-receipt.json --anchor-sha256 APPROVED_EXPECTATION_SHA256 --receipt observed-receipt.json --repo source-checkout --root evidence-directory
+- Scope: python3 scripts/mads_verify.py scope --anchor approved-scope.json --anchor-sha256 APPROVED_SCOPE_SHA256 --repo source-checkout
+
+Projection schema mads.release-projection.v1 has release_source_commit and paths (upstream path -> project-local path). Evidence schema mads.evidence-binding.v1 has head, tree, locks_sha256, environment_sha256, inputs_sha256, argv, rc, artifacts_sha256 and schema. The Owner separately approves the expected receipt; execution and actor authenticity are still independent gates. Scope config contains registry, lease, order, task, forbidden (path lists), base and head (full commit IDs). Source scope supports literal canonical paths and directory/** only; unsupported patterns block instead of granting broader rights. The project adapter must independently derive these values from the live admission transaction, validate task kind, STOP/epoch/expiry and enforce protected writes. Use a trusted isolated read-only snapshot, not a concurrently mutable agent checkout.
+
+## v2.0.8 candidate — mandatory result intake
+
+§34 adds immutable historical inventory, four product progression states, intake-first restart and exit gates. See `scripts/intake_history.py`, `scripts/intake_gate.py` and `templates/mads/v2/INTAKE-LEDGER.example.md`. This stacked draft is separate from v2.0.7 review; no release or automatic project upgrade is implied.
+
+
+## v2.0.9 candidate — Research First §35
+
+Mandatory research before feature coding, an immutable Git-bound record and decision, and a protected independently derived task anchor. See [Research Record and CLI contract](templates/mads/v2/RESEARCH-RECORD.example.md), [reference gate](scripts/mads_research_gate.py), [tests](scripts/test_mads_research_gate.py) and [design research](planning/research/MADS-35.md). Run `python3 -m unittest discover -s scripts -p 'test_*.py' -v`. The module has no third-party Python dependencies; it requires Git and a trusted isolated verifier. The actual scheduler/admission adapter, independent review, protected anchor acquisition, release packaging and project pilot are distinct gates. The version is staged, not published.
+
+The reference [queue admission transaction](scripts/mads_research_admission.py) and [synthetic bare Git tests](scripts/test_mads_research_admission.py) bind READY, ORDER, role, lease, dependencies, current protected ref pins and the research gate to a unique atomic receipt. The receipt explicitly grants no source-write authority. A real project must install its trusted policy acquisition, canonical writer enforcement, admission/recovery and bypass tests before claiming operational integration.
+
+The [reference source writer](scripts/mads_research_writer.py) revalidates admission and exact literal allowed paths, rejects unsafe Git modes and non-single-parent changes, verifies prepared ref locks and lease expiry, and atomically updates the scoped branch and unique consumed receipt. Its [tests](scripts/test_mads_research_writer.py) use a synthetic bare Git repository. This POSIX reference requires independently protected direct refs, authenticated policy/candidate caller, and exclusive canonical writer deployment; it does not prevent a raw Git writer outside that boundary and is not operational AURORA enforcement.
+
+The [isolated receive boundary](scripts/mads_research_boundary.py) and [tests](scripts/test_mads_research_boundary.py) demonstrate deny-all canonical receive, verified object-only bundle intake and gated publication in temporary bare Git. A real UID separation test denies direct writes by the unprivileged user; the same-UID counterexample proves the hook alone is insufficient. No production installation, actor authentication or remote API enforcement is implied.
+
+
+### v2.0.10 staged Parallel Flow candidate
+
+Section 36 separates engineering from designated native execution roles, uses one contract-bound work graph and event stream, delegates bounded QA/integration, and preserves small integration trains, final acceptance and existing intake/STOP rules. [Reference planner](scripts/parallel_flow.py), [tests](scripts/test_parallel_flow.py), [design research](planning/research/MADS-36.md). This is a read-only scheduling reference, not deployed concurrent execution or write authority. The previous Research First candidate remains frozen; this stacked candidate is not a published release.
+
+The staged §36.6 [delegated integration reference](scripts/integration_train.py) and [tests](scripts/test_integration_train.py) separate submission from protected acceptance for all engineering work, including architecture and Owner contributions. It assembles immutable candidate trees without ref writes; actual actor authentication, canonical protection and final acceptance remain external. [Research record](planning/research/MADS-36-INTEGRATION.md).
+
+The [transactional staging adapter](scripts/integration_stage.py) creates a unique immutable staging ref after validating pinned policy, exact review records and guard refs in a prepared Git transaction. [Reference tests](scripts/test_integration_stage.py) cover actual Git races and ambiguous readback. It requires a protected authenticated launcher and never promotes main. Section 36.6.1 also standardizes historical blob-locator recovery and exact ordered patch reconstruction with additive provenance, not false acceptance.
+
+### Consolidated v2.0.10 candidate
+
+One cumulative candidate incorporates §32 successor broker, §33 trusted integrity, §34 historical intake, §35 Research First and §36 parallel/delegated engineering, including the alternate standing-authority proposal. [Local protected staging launcher](scripts/integration_launcher.py) uses Linux SO_PEERCRED and service-owned pins; [root-only tests](scripts/test_integration_launcher.py) exercise real distinct UIDs. It is a local intake-only reference, not a remote Git authority or final merge service. Previous draft versions are not releases. Full exact-head review, independent package verification and deployment-specific fencing remain mandatory.
+
+### Neutral identities and elastic pool (§36.8)
+
+Use one [universal engineer prompt](templates/mads/v2/UNIVERSAL-ENGINEER-PROMPT.ru.md). No fixed specialist roster or manual agent numbering. [Reference registry and dynamic planner](scripts/universal_pool.py), [tests](scripts/test_universal_pool.py), [research](planning/research/MADS-36-NEUTRAL-IDENTITY.md). Automatic ID registration is not authentication or source authority; legacy IDs and reviewer exclusion remain canonical. Protected principal mapping or explicitly cooperative enrollment is project-specific; the reference does not provision remote credentials or run agents.
