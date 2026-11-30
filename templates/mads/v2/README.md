@@ -24,3 +24,5 @@ Copy templates into **your own** project repository, replace placeholders with a
 - `INTAKE-LEDGER.example.md`: mandatory §34 frozen intake, historical recovery and independent progression gate; apply before initial assignments and every successor.
 
 - `AUTHORIZATION-LEDGER.example.yaml`: task-scoped standing grant preflight and evidence-bound refusals (§36.7); no field grants permission.
+
+- `UNIVERSAL-ENGINEER-PROMPT.ru.md`: one project-wide launch prompt, neutral automatic enrollment (§36.8); no fixed specialist roster or manually assigned ID. Legacy records remain for recovery/provenance.
